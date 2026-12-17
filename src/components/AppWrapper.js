@@ -10,6 +10,7 @@ import { Experience } from './Experience';
 import { Contact } from './Contact';
 import { Footer } from './Footer';
 import { CursorGlow } from './CursorGlow';
+import { BackgroundFX } from './BackgroundFX';
 
 export const AppWrapper = () => {
   const [darkMode, setDarkMode] = useState(true);
@@ -35,7 +36,8 @@ export const AppWrapper = () => {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-[100dvh] bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+      <div className="relative isolate min-h-[100dvh] bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+        <BackgroundFX />
         <CursorGlow enabled={darkMode} />
         <Navbar darkMode={darkMode} toggleDarkMode={() => applyTheme(!darkMode)} />
         <main>
