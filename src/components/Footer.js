@@ -25,17 +25,17 @@ export const Footer = ({ personal }) => {
 
           <div className="flex items-center gap-3">
             {personal.socials.github && (
-              <a href={personal.socials.github} target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all shadow-xs" aria-label="GitHub">
+              <a href={personal.socials.github} target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all shadow-sm" aria-label="GitHub">
                 <Icon name="github" size={18} />
               </a>
             )}
             {personal.socials.linkedin && (
-              <a href={personal.socials.linkedin} target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all shadow-xs" aria-label="LinkedIn">
+              <a href={personal.socials.linkedin} target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all shadow-sm" aria-label="LinkedIn">
                 <Icon name="linkedin" size={18} />
               </a>
             )}
             {personal.socials.instagram && (
-              <a href={personal.socials.instagram} target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all shadow-xs" aria-label="Instagram">
+              <a href={personal.socials.instagram} target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all shadow-sm" aria-label="Instagram">
                 <Icon name="instagram" size={18} />
               </a>
             )}
@@ -47,7 +47,7 @@ export const Footer = ({ personal }) => {
 
           <button
             onClick={scrollToTop}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all cursor-pointer shadow-xs"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all cursor-pointer shadow-sm"
           >
             <span>Ke Atas</span>
             <Icon name="arrowUp" size={14} />

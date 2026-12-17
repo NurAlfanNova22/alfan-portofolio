@@ -15,6 +15,17 @@ export const Navbar = ({ darkMode, toggleDarkMode }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setMobileMenuOpen(false);
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [mobileMenuOpen]);
+
   const navLinks = [
     { name: 'Proyek', href: '#projects' },
     { name: 'Pendidikan', href: '#education' },
@@ -51,7 +62,8 @@ export const Navbar = ({ darkMode, toggleDarkMode }) => {
           <button
             onClick={toggleDarkMode}
             className="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 dark:bg-slate-800/80 dark:hover:bg-slate-700/80 dark:text-slate-200 dark:border-slate-700/60 transition-all cursor-pointer"
-            aria-label="Toggle Theme"
+            aria-label={darkMode ? 'Aktifkan tema terang' : 'Aktifkan tema gelap'}
+            aria-pressed={darkMode}
           >
             <Icon name={darkMode ? 'sun' : 'moon'} size={18} />
           </button>
@@ -67,7 +79,9 @@ export const Navbar = ({ darkMode, toggleDarkMode }) => {
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="md:hidden p-2 text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white cursor-pointer"
-            aria-label="Toggle Menu"
+            aria-label={mobileMenuOpen ? 'Tutup menu' : 'Buka menu'}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav"
           >
             <Icon name={mobileMenuOpen ? 'close' : 'menu'} size={24} />
           </button>
@@ -76,7 +90,7 @@ export const Navbar = ({ darkMode, toggleDarkMode }) => {
 
       {/* Mobile Nav Overlay */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-6 py-4 space-y-3 shadow-lg">
+        <div id="mobile-nav" className="md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-6 py-4 space-y-3 shadow-lg">
           {navLinks.map((link) => (
             <a
               key={link.name}

@@ -5,7 +5,7 @@ import { Icon } from './Icons';
 
 export const Experience = ({ experiences, education }) => {
   return (
-    <section id="education" className="py-24 bg-slate-100/60 dark:bg-slate-950/40 relative">
+    <section id="education" className="py-24 bg-slate-100 dark:bg-slate-900/40 relative">
       <div className="max-w-6xl mx-auto px-6">
         <div className="text-center mb-16">
           <span className="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-sky-400">Rekam Jejak</span>

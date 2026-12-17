@@ -8,7 +8,7 @@ export const Hero = ({ data }) => {
   const { personal } = data;
 
   return (
-    <section id="hero" className="min-h-screen pt-32 pb-20 flex items-center relative overflow-hidden">
+    <section id="hero" className="min-h-[100dvh] pt-32 pb-20 flex items-center relative overflow-hidden">
       {/* Background Glow */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-indigo-500/10 dark:bg-indigo-600/15 rounded-full blur-3xl pointer-events-none" />
 
@@ -64,13 +64,13 @@ export const Hero = ({ data }) => {
               className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 rounded-xl transition-all shadow-md shadow-indigo-600/25"
             >
               <Icon name="code" size={18} />
-              Get Started
+              Mulai Diskusi
             </a>
             <a
               href="#projects"
               className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-slate-700 dark:text-slate-200 bg-white hover:bg-slate-100 dark:bg-slate-800/80 dark:hover:bg-slate-700/80 border border-slate-300 dark:border-slate-700/60 rounded-xl transition-all shadow-sm"
             >
-              Enterprises
+              Lihat Proyek
             </a>
           </motion.div>
 

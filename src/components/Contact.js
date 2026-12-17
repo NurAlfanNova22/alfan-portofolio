@@ -69,28 +69,30 @@ export const Contact = ({ personal }) => {
             {sent ? (
               <div className="text-center py-12 space-y-4">
                 <div className="inline-flex p-4 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 mb-2"><CheckCircle2 size={48} /></div>
-                <h4 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Pesan Terkirim!</h4>
-                <p className="text-slate-600 dark:text-slate-400 text-sm">Terima kasih telah menghubungi. Saya akan membalas secepatnya.</p>
+                <h4 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Aplikasi Email Dibuka</h4>
+                <p className="text-slate-600 dark:text-slate-400 text-sm">
+                  Silakan lanjutkan pengiriman dari aplikasi email Anda. Jika tidak terbuka, hubungi langsung {personal.email}.
+                </p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">Nama</label>
-                    <input type="text" value={form.name} onChange={(e) => setForm({...form, name: e.target.value})} placeholder="Nama Anda" required className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:border-indigo-600 dark:focus:border-indigo-500" />
+                    <label htmlFor="contact-name" className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">Nama</label>
+                    <input id="contact-name" name="name" type="text" autoComplete="name" value={form.name} onChange={(e) => setForm({...form, name: e.target.value})} placeholder="Nama Anda" required className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:border-indigo-600 dark:focus:border-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-500/40" />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">Email</label>
-                    <input type="email" value={form.email} onChange={(e) => setForm({...form, email: e.target.value})} placeholder="Email Anda" required className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:border-indigo-600 dark:focus:border-indigo-500" />
+                    <label htmlFor="contact-email" className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">Email</label>
+                    <input id="contact-email" name="email" type="email" autoComplete="email" value={form.email} onChange={(e) => setForm({...form, email: e.target.value})} placeholder="Email Anda" required className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:border-indigo-600 dark:focus:border-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-500/40" />
                   </div>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">Subjek</label>
-                  <input type="text" value={form.subject} onChange={(e) => setForm({...form, subject: e.target.value})} placeholder="Subjek" className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:border-indigo-600 dark:focus:border-indigo-500" />
+                  <label htmlFor="contact-subject" className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">Subjek</label>
+                  <input id="contact-subject" name="subject" type="text" value={form.subject} onChange={(e) => setForm({...form, subject: e.target.value})} placeholder="Subjek" className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:border-indigo-600 dark:focus:border-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-500/40" />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">Pesan</label>
-                  <textarea rows="4" value={form.message} onChange={(e) => setForm({...form, message: e.target.value})} placeholder="Pesan..." required className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:border-indigo-600 dark:focus:border-indigo-500 resize-none"></textarea>
+                  <label htmlFor="contact-message" className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">Pesan</label>
+                  <textarea id="contact-message" name="message" rows="4" value={form.message} onChange={(e) => setForm({...form, message: e.target.value})} placeholder="Pesan..." required className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:border-indigo-600 dark:focus:border-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-500/40 resize-none"></textarea>
                 </div>
                 <button type="submit" className="w-full py-3.5 px-6 rounded-xl font-semibold text-sm text-white bg-indigo-600 hover:bg-indigo-500 flex items-center justify-center gap-2 transition-all shadow-md shadow-indigo-600/20 cursor-pointer">
                   <Send size={18} /> Kirim Pesan

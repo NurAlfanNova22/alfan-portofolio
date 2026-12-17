@@ -34,7 +34,7 @@ export const Projects = ({ projects }) => {
               className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                 activeFilter === cat
                   ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
-                  : 'bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 border border-slate-200 dark:border-slate-700/60 shadow-xs'
+                  : 'bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 border border-slate-200 dark:border-slate-700/60 shadow-sm'
               }`}
             >
               {cat}
@@ -43,21 +43,23 @@ export const Projects = ({ projects }) => {
         </div>
 
         {/* Project Grid */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-        >
+        <div className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project) => (
               <motion.div
-                layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.3 }}
+                layout="position"
+                initial={{ opacity: 0, scale: 0.94, y: 16 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.15, ease: 'easeOut' } }}
+                transition={{
+                  layout: { type: 'spring', stiffness: 420, damping: 34, mass: 0.9 },
+                  opacity: { duration: 0.2, ease: 'easeOut' },
+                  scale: { duration: 0.2, ease: 'easeOut' },
+                  y: { duration: 0.25, ease: [0.22, 1, 0.36, 1] },
+                }}
                 key={project.id}
                 onClick={() => setSelectedProject(project)}
-                className="group bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden flex flex-col backdrop-blur-md hover:border-indigo-300 dark:hover:border-slate-700 transition-all hover:-translate-y-1 shadow-sm hover:shadow-lg dark:shadow-xl cursor-pointer"
+                className="group bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden flex flex-col backdrop-blur-md hover:border-indigo-300 dark:hover:border-slate-700 transition-[border-color,box-shadow] duration-300 shadow-sm hover:shadow-lg dark:shadow-none dark:hover:shadow-lg dark:hover:shadow-slate-950/50 cursor-pointer"
               >
               <div className="relative h-48 overflow-hidden bg-slate-100 dark:bg-slate-800">
                 <Image
@@ -97,6 +99,7 @@ export const Projects = ({ projects }) => {
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={(event) => event.stopPropagation()}
                     className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-semibold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg border border-slate-300/60 dark:border-slate-700/60 transition-all"
                   >
                     <Icon name="github" size={14} />
@@ -106,7 +109,8 @@ export const Projects = ({ projects }) => {
                     href={project.demoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg transition-all shadow-xs"
+                    onClick={(event) => event.stopPropagation()}
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg transition-all shadow-sm"
                   >
                     <Icon name="externalLink" size={14} />
                     <span>Demo</span>
@@ -116,7 +120,7 @@ export const Projects = ({ projects }) => {
               </motion.div>
             ))}
           </AnimatePresence>
-        </motion.div>
+        </div>
 
         <ProjectModal
           project={selectedProject}

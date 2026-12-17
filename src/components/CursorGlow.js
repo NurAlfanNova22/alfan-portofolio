@@ -1,15 +1,25 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
-export const CursorGlow = () => {
+export const CursorGlow = ({ enabled = true }) => {
   const [pos, setPos] = useState({ x: -100, y: -100 });
   const [visible, setVisible] = useState(false);
+  const frameRef = useRef(0);
 
   useEffect(() => {
-    const handleMouseMove = (e) => {
-      setPos({ x: e.clientX, y: e.clientY });
-      if (!visible) setVisible(true);
+    if (!enabled) return;
+
+    const handleMouseMove = (event) => {
+      const { clientX, clientY } = event;
+
+      if (frameRef.current) return;
+
+      frameRef.current = requestAnimationFrame(() => {
+        frameRef.current = 0;
+        setPos({ x: clientX, y: clientY });
+        setVisible(true);
+      });
     };
 
     const handleMouseLeave = () => {
@@ -20,12 +30,13 @@ export const CursorGlow = () => {
     document.addEventListener('mouseleave', handleMouseLeave);
 
     return () => {
+      if (frameRef.current) cancelAnimationFrame(frameRef.current);
       window.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mouseleave', handleMouseLeave);
     };
-  }, [visible]);
+  }, [enabled]);
 
-  if (!visible) return null;
+  if (!enabled || !visible) return null;
 
   return (
     <div
