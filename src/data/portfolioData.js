@@ -15,7 +15,7 @@ export const portfolioData = {
       instagram: "https://instagram.com/nur_alfan22"
     },
     stats: [
-      { label: "Proyek Selesai", value: "6+" },
+      { label: "Proyek Selesai", value: "8+" },
       { label: "AI Integrations", value: "3+" },
       { label: "Modern Stack", value: "Next.js & AI" }
     ]
@@ -47,6 +47,46 @@ export const portfolioData = {
     }
   ],
   projects: [
+    {
+      id: 8,
+      title: "Accmoment WCC",
+      category: "Web App",
+      description: "Website profil dan sistem penjadwalan klien untuk jasa wedding content creator, lengkap dengan panel admin, informasi paket harga, dan katalog layanan.",
+      longDescription: "Accmoment WCC adalah website profil sekaligus sistem reservasi untuk jasa wedding content creator yang juga menerima berbagai pesanan lain. Pengunjung dapat melihat profil, informasi paket harga, dan layanan; sementara klien dan admin memiliki alur penjadwalan sendiri agar pemesanan tercatat rapi tanpa tumpang tindih.",
+      challenges: "Menyatukan website profil dan pengelolaan jadwal dalam satu alur yang mudah dipakai, tanpa membuat klien atau admin harus berpindah aplikasi.",
+      solutions: "Membangun dashboard terpisah untuk klien dan admin di atas Next.js, dengan data paket, katalog layanan, dan jadwal yang dikelola dari satu sumber.",
+      features: [
+        "Halaman profil bisnis dan katalog layanan wedding & content creator",
+        "Informasi paket harga beserta detail layanan yang ditawarkan",
+        "Penjadwalan klien terintegrasi dengan dashboard admin",
+        "Panel admin untuk mengelola data paket, layanan, dan jadwal"
+      ],
+      techStack: ["Next.js", "Tailwind CSS"],
+      image: "/images/accmoment-site.png",
+      demoUrl: "https://accmoment.web.id",
+      githubUrl: "https://github.com/NurAlfanNova22/acc-moment-wcc",
+      featured: true
+    },
+    {
+      id: 7,
+      title: "Dapoer Rosita",
+      category: "Web App",
+      description: "Website pemesanan makanan dengan katalog menu langsung di halaman utama, pesan instan via WhatsApp, dan dashboard admin untuk mengatur ketersediaan menu.",
+      longDescription: "Dapoer Rosita adalah website pemesanan makanan rumahan. Klien langsung melihat daftar menu yang tersedia, memilih hidangan, lalu memesan langsung ke WhatsApp. Admin memiliki dashboard untuk mengatur katalog dan menandai menu mana yang sedang tersedia atau habis.",
+      challenges: "Memastikan daftar menu yang tampil selalu sesuai stok hari itu, sementara proses pemesanan tetap cepat lewat WhatsApp tanpa langkah berbelit.",
+      solutions: "Admin mengelola katalog dan status ketersediaan menu dari dashboard, lalu pilihan klien dirangkum otomatis menjadi pesan WhatsApp yang siap dikirim.",
+      features: [
+        "Halaman menu makanan dengan informasi harga dan ketersediaan",
+        "Pemesanan langsung ke WhatsApp dengan ringkasan pesanan otomatis",
+        "Dashboard admin untuk mengatur katalog menu",
+        "Pengaturan status tersedia / habis per menu secara real-time"
+      ],
+      techStack: ["Next.js", "Tailwind CSS"],
+      image: "/images/dapoerrosita-site.png",
+      demoUrl: "https://www.dapoerrosita.web.id/",
+      githubUrl: "https://github.com/NurAlfanNova22/dapoer-rosita",
+      featured: true
+    },
     {
       id: 1,
       title: "E-Commerce Tech Store",
@@ -171,10 +211,16 @@ export const portfolioData = {
   experiences: [],
   education: [
     {
+      degree: "S1 Teknik Informatika",
+      institution: "Universitas Islam Balitar (UNISBA) Blitar",
+      period: "2026 - Sekarang",
+      description: "Sedang menempuh studi S1 Teknik Informatika. Fokus memperdalam rekayasa perangkat lunak, arsitektur sistem, dan penerapan kecerdasan artifisial pada aplikasi web."
+    },
+    {
       degree: "D3 Manajemen Informatika",
       institution: "Polinema (Politeknik Negeri Malang) - Kampus PSDKU Blitar",
-      period: "2023 - Sekarang",
-      description: "Aktif mempelajari pengembangan perangkat lunak, pemrograman web full-stack, struktur data, dan rekayasa sistem informasi."
+      period: "2023 - 2026",
+      description: "Mempelajari pengembangan perangkat lunak, pemrograman web full-stack, struktur data, dan rekayasa sistem informasi. Lulus pada 2026."
     }
   ]
 };

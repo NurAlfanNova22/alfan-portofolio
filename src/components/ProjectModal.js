@@ -82,12 +82,22 @@ export const ProjectModal = ({ project, isOpen, onClose }) => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-0 md:gap-8">
               {/* Left: Image */}
               <div className="relative h-64 md:h-auto overflow-hidden">
+                {activeProject.imageFit === 'contain' && (
+                  <Image
+                    src={activeProject.image}
+                    alt=""
+                    aria-hidden="true"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover blur-xl scale-125 opacity-70"
+                  />
+                )}
                 <Image
                   src={activeProject.image}
                   alt={activeProject.title}
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover"
+                  className={`${activeProject.imageFit === 'contain' ? 'object-contain' : 'object-cover'} ${activeProject.imagePosition ?? 'object-center'}`}
                 />
               </div>
 

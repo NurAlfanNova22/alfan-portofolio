@@ -62,12 +62,22 @@ export const Projects = ({ projects }) => {
                 className="group bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden flex flex-col backdrop-blur-md hover:border-indigo-300 dark:hover:border-slate-700 transition-[border-color,box-shadow] duration-300 shadow-sm hover:shadow-lg dark:shadow-none dark:hover:shadow-lg dark:hover:shadow-slate-950/50 cursor-pointer"
               >
               <div className="relative h-48 overflow-hidden bg-slate-100 dark:bg-slate-800">
+                {project.imageFit === 'contain' && (
+                  <Image
+                    src={project.image}
+                    alt=""
+                    aria-hidden="true"
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    className="object-cover blur-xl scale-125 opacity-70"
+                  />
+                )}
                 <Image
                   src={project.image}
                   alt={project.title}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className={`w-full h-full ${project.imageFit === 'contain' ? 'object-contain' : 'object-cover'} ${project.imagePosition ?? 'object-center'} group-hover:scale-105 transition-transform duration-500`}
                 />
                 <div className="absolute top-3 left-3 z-10">
                   <span className="px-3 py-1 rounded-full text-xs font-semibold bg-slate-900/80 text-white backdrop-blur-md border border-slate-700/50">
